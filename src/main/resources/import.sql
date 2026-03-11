@@ -1,0 +1,2 @@
+INSERT INTO tb_restaurante(nome,endereco,cidade,uf) VALUES('McDonalds','Avenida Paulista','Sao paulo','SP');
+INSERT INTO tb_restaurante(nome,endereco,cidade,uf) VALUES('Burguer King','sao judas','sao paulo', 'SP');
