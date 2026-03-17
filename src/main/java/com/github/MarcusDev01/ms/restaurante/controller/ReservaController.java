@@ -26,7 +26,7 @@ public class ReservaController {
         return ResponseEntity.ok(reserva);
     }
 
-    @GetMapping("/{id}")
+    @PostMapping
     public ResponseEntity<ReservaDTO> createReserva(@RequestBody @Valid ReservaDTO reservaDTO){
         reservaDTO = reservaService.saveReserva(reservaDTO);
 

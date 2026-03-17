@@ -9,6 +9,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.List;
+
 @Getter
 @AllArgsConstructor
 @NoArgsConstructor
@@ -31,11 +33,15 @@ public class RestauranteDTO {
 
     private String uf;
 
+    private List<ReservaDTO> reserva;
+
     public RestauranteDTO(Restaurante restaurante) {
         id = restaurante.getId();
         nome = restaurante.getNome();
         endereco = restaurante.getEndereco();
         cidade = restaurante.getCidade();
         uf = restaurante.getUf();
+
+        reserva = restaurante.getReservas().stream().map(ReservaDTO :: new).toList();
     }
 }

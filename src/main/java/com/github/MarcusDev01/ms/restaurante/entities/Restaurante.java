@@ -3,6 +3,9 @@ package com.github.MarcusDev01.ms.restaurante.entities;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Getter
 @Setter
 @AllArgsConstructor
@@ -23,4 +26,7 @@ public class Restaurante {
     private String cidade;
 
     private  String uf;
+
+    @OneToMany(mappedBy = "restaurante")
+    private List<Reserva> reservas = new ArrayList<>();
 }

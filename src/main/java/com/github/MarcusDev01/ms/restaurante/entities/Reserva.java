@@ -14,7 +14,7 @@ import java.util.List;
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
 @Entity
-@Table(name = "tb_reerva")
+@Table(name = "tb_reserva")
 public class Reserva {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -26,7 +26,8 @@ public class Reserva {
 
     private int qtdPessoas;
 
-    @OneToMany(mappedBy = "restaurante")
-    private List<Restaurante> restaurantes = new ArrayList<>();
+    @ManyToOne
+    @JoinColumn (name = "restaurante_id" , nullable = false)
+    private Restaurante restaurante;
 
 }

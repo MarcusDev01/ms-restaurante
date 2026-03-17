@@ -2,9 +2,11 @@ package com.github.MarcusDev01.ms.restaurante.services;
 
 import com.github.MarcusDev01.ms.restaurante.dto.ReservaDTO;
 import com.github.MarcusDev01.ms.restaurante.entities.Reserva;
+import com.github.MarcusDev01.ms.restaurante.entities.Restaurante;
 import com.github.MarcusDev01.ms.restaurante.exceptions.DatabaseException;
 import com.github.MarcusDev01.ms.restaurante.exceptions.ResourceNotFoundException;
 import com.github.MarcusDev01.ms.restaurante.repositories.ReservaRepository;
+import com.github.MarcusDev01.ms.restaurante.repositories.RestauranteRepository;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -19,6 +21,9 @@ public class ReservaService {
 
     @Autowired
     private ReservaRepository reservaRepository;
+
+    @Autowired
+    private RestauranteRepository restauranteRepository;
 
     @Transactional(readOnly = true)
     public List<ReservaDTO> findAllreserva(){
@@ -70,5 +75,9 @@ public class ReservaService {
         reserva.setData(inputDTO.getData());
         reserva.setNomeCliente(inputDTO.getNomeCliente());
         reserva.setQtdPessoas(inputDTO.getQtdPessoas());
+
+        Restaurante restaurante = restauranteRepository.findById(inputDTO.getRestauranteId())
+                .orElseThrow(()->new ResourceNotFoundException("Restaurante nao encontrado"));
+        reserva.setRestaurante(restaurante);
     }
 }
